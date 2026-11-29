@@ -212,7 +212,6 @@ pearceThNbYb.__doc__ = pearceThNbYb.__doc__.format(
 pearceTiNbYb__doc__ = pearceTiNbYb.__doc__.format(
     pearce2008=sphinx_doi_link("10.1016/j.lithos.2007.06.016")
 )
-
-pearceRbYNb__doc__ = pearceTectonicGranites.__doc__.format(
+pearceTectonicGranites__doc__ = pearceTectonicGranites.__doc__.format(
     pearce1984=sphinx_doi_link("10.1093/petrology/25.4.956")
 )

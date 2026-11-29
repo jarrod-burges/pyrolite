@@ -14,7 +14,8 @@ from pyrolite.plot.templates import (
     USDASoilTexture,
     pearceThNbYb,
     pearceTiNbYb,
-    Magnetite
+    Magnetite,
+    pearceTectonicGranites
 )
 
 
@@ -118,6 +119,31 @@ class TestMagnetitePlot(unittest.TestCase):
         for relim in [True, False]:
             with self.subTest(relim=relim):
                 ax = Magnetite(relim=relim)
+
+    def tearDown(self):
+        plt.close("all")
+
+class TestPearceTectonic(unittest.TestCase):
+    def setUp(self):
+        pass
+
+    def test_Tectonic_default(self):
+        fig, axes = plt.subplots(1)
+        for ax in [None, axes]:
+            for variant in [None, "Nb_Y", "Ta_Yb", "Rb_YNb", "Rb_YbTa"]:
+                with self.subTest(ax=ax, variant=variant):
+                    ax = pearceTectonicGranites(ax, which_model=variant)
+
+    def test_Tectonic_variants(self):
+        fig, axes = plt.subplots(1)
+        for ax in [None, axes]:
+            with self.subTest(ax=ax):
+                ax = pearceTectonicGranites(ax)
+
+    def test_Tectonic_relim(self):
+        for relim in [True, False]:
+            with self.subTest(relim=relim):
+                ax = pearceTectonicGranites(relim=relim)
 
     def tearDown(self):
         plt.close("all")

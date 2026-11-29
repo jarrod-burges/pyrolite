@@ -245,6 +245,10 @@ class PolygonClassifier:
         if yscale not in ["linear", "log"]:
             raise ValueError(f"yscale must be 'linear' or 'log', not {yscale}.")
 
+        # determines if the axes are already populated with data,
+        # and if so, we don't want to re-populate them.
+        fresh = ax is None or not ax.has_data()
+
         if ax is None:
             ax: matplotlib.axes.Axes = init_axes(
                 projection=self.projection,
@@ -259,6 +263,8 @@ class PolygonClassifier:
                 logger.warning(
                     f"Projection of axis for {self.name or self.__class.__name__} should be {self.projection}."
                 )
+            ax.set_xscale(xscale)
+            ax.set_yscale(yscale)
         rescale_by = 1.0
         if axes_scale is not None and not np.isclose(  # rescale polygons to fit ax
             self.default_scale, axes_scale
@@ -312,9 +318,7 @@ class PolygonClassifier:
         # for the moment we're only doing this for standard projections
         # todo: automatically find the relevant lim function,
         # such that e.g. ternary limits might be able to be specified?
-        if self.projection is None and np.allclose(ax.get_xlim(), [0, 1]) & np.allclose(
-            ax.get_ylim(), [0, 1]
-        ):
+        if self.projection is None and fresh:
             # collect verts from polygons
             _verts = np.vstack([p.get_path().vertices for p in pgns])
             ax.set(
@@ -1000,13 +1004,11 @@ class Magnetite(PolygonClassifier):
             axes_scale=axes_scale,
             add_labels=False,
             which_ids=which_ids,
-            **kwargs,
-        )
-        ax.set(
             xscale="log",
             yscale="log",
-            **{f"{a}label": var for a, var in self.axes.items()},
+            **kwargs,
         )
+
         if add_labels:
             rescale_by = axes_scale / self.default_scale
             use_keys = not which_labels.lower().startswith("name")
@@ -1114,11 +1116,6 @@ class PearceTectonicGranites(PolygonClassifier):
             xscale='log',
             yscale='log',
             **kwargs,
-        )
-        ax.set(
-            xscale="log",
-            yscale="log",
-            **{f"{a}label": var for a, var in self.axes.items()},
         )
 
         if add_labels:

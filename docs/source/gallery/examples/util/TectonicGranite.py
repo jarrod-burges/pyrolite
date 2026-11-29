@@ -31,7 +31,7 @@ centres = {
 
 frames = []
 for name, mu in centres.items():
-    vals = np.exp(np.log(mu) + rng.normal(0, 0.2, size=(50, len(cols))))
+    vals = np.exp(np.log(mu) + rng.normal(0, 0.2, size=(2, len(cols))))
     frames.append(pd.DataFrame(vals, columns=cols).assign(true=name))
 df = pd.concat(frames, ignore_index=True)
 
